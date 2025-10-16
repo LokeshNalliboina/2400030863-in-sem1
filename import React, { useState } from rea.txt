@@ -1,0 +1,76 @@
+import React, { useState } from "react";
+import axios from "axios";
+
+function AddPost() {
+  const [title, setTitle] = useState("");
+  const [body, setBody] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault(); // Prevent page reload
+    try {
+      // Send POST request using axios
+      const response = await axios.post(
+        "https://jsonplaceholder.typicode.com/posts",
+        { title, body }
+      );
+      console.log("Response:", response.data);
+      alert("✅ Post added successfully!");
+    } catch (error) {
+      console.error("❌ Error adding post:", error);
+      alert("Error adding post. Please try again.");
+    }
+  };
+
+  return (
+    <div style={{ padding: "30px", maxWidth: "400px", margin: "auto" }}>
+      <h2>Add New Post</h2>
+      <form onSubmit={handleSubmit}>
+        <label>Title:</label><br />
+        <input
+          type="text"
+          placeholder="Enter title"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          style={{
+            width: "100%",
+            padding: "8px",
+            marginBottom: "10px",
+            borderRadius: "5px",
+            border: "1px solid #ccc"
+          }}
+        />
+        <br />
+        <label>Body:</label><br />
+        <textarea
+          placeholder="Enter body"
+          value={body}
+          onChange={(e) => setBody(e.target.value)}
+          style={{
+            width: "100%",
+            padding: "8px",
+            height: "80px",
+            marginBottom: "10px",
+            borderRadius: "5px",
+            border: "1px solid #ccc"
+          }}
+        />
+        <br />
+        <button
+          type="submit"
+          style={{
+            backgroundColor: "#4CAF50",
+            color: "white",
+            padding: "10px 20px",
+            border: "none",
+            borderRadius: "5px",
+            cursor: "pointer"
+          }}
+        >
+          Add Post
+        </button>
+      </form>
+    </div>
+  );
+}
+
+export default AddPost;
